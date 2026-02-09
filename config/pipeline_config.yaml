@@ -1,0 +1,24 @@
+# PySpark Iceberg Job Execution - Pipeline Configuration
+# Override these settings via command-line arguments or environment variables.
+
+spark:
+  master: "local"
+  app_name: "pyspark_iceberg_job"
+  # Set to the Iceberg REST catalog URI when running inside the Docker stack.
+  # Leave null for local-only / test runs.
+  iceberg_catalog_uri: null
+
+jobs:
+  players_scd:
+    source_table: "players"
+    target_table: "players_scd"
+
+  monthly_user_site_hits:
+    source_table: "monthly_user_site_hits"
+    target_table: "monthly_user_site_hits_agg"
+    # Date partition to process (ISO format: YYYY-MM-DD)
+    date_partition: "2023-01-01"
+
+  team_vertex:
+    source_table: "teams"
+    target_table: "team_vertex"
